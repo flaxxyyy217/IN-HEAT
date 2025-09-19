@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>testrun</title>
+
+<link rel="stylesheet" href="testRun.css">
+<!--THIS IS  A MAP-->
+ <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+ <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+
+
+</style>
+</head>
+<body>
+<div id="map"></div>
+  <div class="main.overlay">
+ 
+ 
+  <span class="parent">
+  <div class="main content">
+  <div class="flex-container">
+  <header>
+    <h1 class="title">IN-HEAT</h1>
+    <input id="brgy" placeholder="Search Baranggay" class="input" name="text" type="text">
+    </span>
+  </div>
+
+</div>
+    
+</div>
+
+<!--THIS IS A POPUP-->
+
+<div class="popup-overlay" id="popupOverlay"> 
+  <div class="popup">
+    <h2>Welcome Dasmarineños</h2>
+    <P>LKANKJEFBOEFIPA
+
+      hlhhh
+      ghuguh
+      huguhuhuhu
+
+      ihii
+    </P>
+    <p> hihihi
+    </p>
+    <button class="popup-btn" id="acceptBtn">OK</button>
+  </div>
+</div>
+
+<script>
+  //THIS IS A POPUP
+
+    const popupOverlay = document.getElementById('popupOverlay');
+    const acceptBtn = document.getElementById('acceptBtn');
+
+    window.addEventListener('load', function() {
+            setTimeout(() => {
+                popupOverlay.classList.add('active');
+            }, 500); // Small delay for better user experience
+        });
+
+        //Function to close popup
+
+        function closePopup(){
+          popupOverlay.classList.remove('active')
+        }
+
+      
+
+        //ACCEPT BUTTON ACTION
+
+        acceptBtn.addEventListener('click', closePopup);
+        
+
+        //Prevent popup from closing when clicking inside it
+
+        document.querySelector('.popup').addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+
+        
+        
+
+
+</script>
+
+</div>
+
+</div> 
+
+    
+</div>
+  </header>
+  </div>
+  </div>
+  <div>
+    <!--Year SLIDER--> 
+ <div class="slider-container">
+      <div class="year-display" id="yearDisplay">2020</div>
+      <div class="slider-wrapper">
+        <input type="range" min="2020" max="2050" value="2020" class="year-slider" id="yearSlider">
+      </div>
+      <div class="slider-marks">
+        <span class="slider-mark">2020</span>
+        <span class="slider-msrk">2025</span>
+        <span class="slider-mark">2030</span>
+        <span class="slider-msrk">2035</span>
+        <span class="slider-mark">2040</span>
+        <span class="slider-msrk">2045</span>
+        <span class="slider-mark">2050</span>
+      </div>
+    </div>
+  </div>
+  <div id="mapp"></div>
+  </div>
+   
+   <script>
+  const yearSlider = document.getElementById('yearSlider');
+  const yearDisplay = document.getElementById('yearDisplay');
+  if (yearSlider && yearDisplay) {
+  const updateYearDisplay = () => {
+    yearDisplay.textContent = yearSlider.value;
+  };
+  updateYearDisplay();
+  yearSlider.addEventListener('input', updateYearDisplay);
+  yearSlider.addEventListener('change', updateYearDisplay);
+  }
+  </script>
+
+
+
+
+<!--THIS IS FOR THE SIDEBAR-->
+
+
+<div class="sidebar">
+    <div class="item">
+      <img class="icon" src="images/earth-green.svg"></img>
+      <div class="text">Dasma Heat <br>Index</div>
+    </div>
+    <hr />
+    <section>
+    <div class="item">
+  <img class="icon" src="images/tree-solid-full (1).svg">
+  <button class="trigger-btn" onclick="openPopup('vegetation')">
+    <div class="text">Vegetation</div>
+  </button>
+  <div class="tooltip">KAHULUGAN</div>
+</div>
+
+<div class="item">
+  <img class="icon" src="images/building-solid-full (2).svg">
+  <button class="trigger-btn" onclick="openPopup('urban')">
+    <div class="text">Urban Index</div>
+  </button>
+  <div class="tooltip">DEFINITION</div>
+</div>
+
+<div class="item">
+  <img class="icon" src="images/temperature-green (1).svg">
+  <button class="trigger-btn" onclick="openPopup('heat')">
+    <div class="text">Heat Index</div>
+  </button>
+  <div class="tooltip">DEFINITION</div>
+</div>
+<!--THIS IS THE FUNCTION OF THE BUTTON-->
+
+    <div id="vegetation-popup" class="side-popup">
+  <div class="popup gradient-popup">
+    <button class="close-btn" onclick="closePopup('vegetation')">&times;</button>
+    <h2>Vegetation</h2>
+    <p>This popup contains information about vegetation.</p>
+  </div>
+</div>
+
+<!-- Urban Index Popup -->
+<div id="urban-popup" class="side-popup">
+  <div class="popup gradient-popup">
+    <button class="close-btn" onclick="closePopup('urban')">&times;</button>
+    <h2>Urban Index</h2>
+    <p>This popup contains information about urbanization.</p>
+  </div>
+</div>
+
+<!-- Heat Index Popup -->
+<div id="heat-popup" class="side-popup">
+  <div class="popup gradient-popup">
+    <button class="close-btn" onclick="closePopup('heat')">&times;</button>
+    <h2>Heat Index</h2>
+    <p>This popup contains information about heat index.</p>
+  </div>
+</div>
+
+<script>
+ 
+</script>
+</div>
+</body>
+
+ <!-- THIS IS FOR THE MAP LEAFLET -->
+<script>
+// === INITIALIZE MAP CENTERED ON DASMARIÑAS (LOWERED CENTER) ===
+// === INITIALIZE MAP CENTERED ON DASMARIÑAS ===
+var map = L.map('map', {
+  center: [14.3106, 120.9684], // Dasmariñas
+  zoom: 12
+});
+
+// === BASE LAYERS ===
+var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  minZoom:12,
+  maxZoom: 19,
+  attribution: '© OpenStreetMap'
+});
+
+var osmHOT = L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '© OpenStreetMap contributors, Humanitarian OpenStreetMap Team'
+});
+
+var Esri_WorldImagery = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+  minZoom:12,
+  maxZoom: 19,
+  attribution: 'Tiles © Esri — Source: Esri, USGS, USDA, GeoEye, IGN, and the GIS User Community'
+});
+
+
+
+// === DEFAULT BASEMAP (Satellite) ===
+Esri_WorldImagery.addTo(map);
+
+// === LAYER CONTROL ===
+var baseMaps = {
+  "Satellite": Esri_WorldImagery,
+  "Street Map": osm,
+  "OpenStreetMap HOT": osmHOT,
+};
+
+L.control.layers(baseMaps).addTo(map);
+// (rest of your location code stays the same)
+
+// === LOAD DASMARIÑAS GEOJSON WITH BORDERS ONLY ===
+fetch('settlement_dasma.geojson')
+  .then(response => response.json())
+  .then(geojson => {
+    window.dasmaLayer = L.geoJSON(geojson, {
+      style: {
+        color: '#FFBF00',
+        weight: 1.5,
+        fillOpacity: 0
+      },
+      onEachFeature: function(feature, layer) {
+        const fid = feature.properties.FID;
+        const districts = {0: "Langkaan", 1: "Sampaloc", 2: "San Agustin", 3: "Poblacion", 4: "Salitran", 5: "Resettlement Area", 6: "Sabang", 7: "Salawag", 8: "San Jose", 9: "Paliparan"};
+        const districtName = districts[fid] || `District ${fid}`;
+        
+        layer.bindPopup(`<b>${districtName}</b><br>FID: ${fid}`);
+        
+        layer.on('click', function() {
+          if (window.highlightDistrict) {
+            highlightDistrict(fid);
+          }
+        });
+      }
+    }).addTo(map);
+
+    // Get the original bounds
+    var bounds = dasmaLayer.getBounds();
+    
+    // Expand bounds to allow lower positioning (extend southward)
+    var expandedBounds = L.latLngBounds(
+      [bounds.getSouth() - 0.03, bounds.getWest() - 0.01], // Southwest corner (extended south and west)
+      [bounds.getNorth() + 0.01, bounds.getEast() + 0.01]  // Northeast corner (slightly extended)
+    );
+
+    if (navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition(function (position) {
+    var lat = position.coords.latitude;
+    var lng = position.coords.longitude;
+    var accuracy = position.coords.accuracy;
+
+    if (lat > 14.15 && lat < 14.5 && lng > 120.8 && lng < 121.0) {
+      L.marker([lat, lng]).addTo(map)
+        .bindPopup('You are here')
+        .openPopup();
+
+      L.circle([lat, lng], {
+        radius: accuracy,
+        color: 'blue',
+        fillColor: '#30f',
+        fillOpacity: 0.2
+      }).addTo(map);
+    }
+  });
+}
+
+
+    
+    // Use expanded bounds for restrictions
+    map.setMaxBounds(expandedBounds);
+  })
+  .catch(error => {
+    console.error('Error loading GeoJSON data:', error);
+  });
+
+// === LOCATION CHECK (ADJUSTED BOUNDS) ===
+if (navigator.geolocation) {
+  navigator.geolocation.getCurrentPosition(function (position) {
+    var lat = position.coords.   latitude;
+    var lng = position.coords.longitude;
+    var accuracy = position.coords.accuracy;
+
+    // Adjusted bounds to match the expanded area
+    if (lat > 14.15 && lat < 14.5 && lng > 120.8 && lng < 121.0) {
+      L.marker([lat, lng]).addTo(map)
+        .bindPopup('You are here')
+        .openPopup();
+
+      L.circle([lat, lng], {
+        radius: accuracy,
+        color: 'blue',
+        fillColor: '#30f',
+        fillOpacity: 0.2
+      }).addTo(map);
+    }
+  });
+}
+
+// THIS IS THE SATTELITE LAYER
+
+var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© OpenStreetMap'
+});
+
+var osmHOT = L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '© OpenStreetMap contributors, Tiles style by Humanitarian OpenStreetMap Team hosted by OpenStreetMap France'});
+
+var Esri_WorldImagery = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+})
+
+var map = L.map('map', {
+    center: [ 14.3106, 120.9684],
+    zoom: 17,
+    layers: [osm, osmHOT, Esri_WorldImagery]
+});
+
+var baseMaps = {
+    "OpenStreetMap": osm,
+    "OpenStreetMap.HOT": osmHOT,
+    "Esri_WorldImagery": Esri_WorldImagery
+};
+var layerControl = L.control.layers(baseMaps).addTo(map);
+
+
+
+//THIS IS THE LAYERS
+
+var satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+  maxZoom: 19,
+  attribution: 'Tiles © Esri — Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+});
+
+// Terrain layer
+
+
+// Add default layer
+satellite.addTo(map);
+
+// Layer control
+var baseMaps = {
+  "Satellite": satellite,
+  "Street Map": osm,
+  "Terrain": terrain
+};
+
+var layerControl = L.control.layers(baseMaps).addTo(map);
+
+
+ //THIS IS THE DATA BOX
+// === DATA BOX LOGIC ===
+let activeDataBox = null;
+
+function toggleDataBox(type) {
+  const boxId = type + '-box';
+  const box = document.getElementById(boxId);
+  if (activeDataBox && activeDataBox !== boxId) {
+    document.getElementById(activeDataBox).style.display = 'none';
+  }
+  if (activeDataBox === boxId) {
+    box.style.display = 'none';
+    activeDataBox = null;
+  } else {
+    box.style.display = 'block';
+    activeDataBox = boxId;
+  }
+}
+function closeDataBox(type) {
+  document.getElementById(type + '-box').style.display = 'none';
+  activeDataBox = null;
+}
+
+
+    function openPopup(type) {
+            const popup = document.getElementById(type + '-popup');
+            if (popup) {
+                popup.classList.add('active');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+        }
+
+        function closePopup(type) {
+            const popup = document.getElementById(type + '-popup');
+            if (popup) {
+                popup.classList.remove('active');
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }
+        }
+
+        function openConfirmation() {
+            openPopup('confirmation');
+        }
+
+        function confirmAction() {
+            closePopup('confirmation');
+            // Simulate action completion
+            setTimeout(() => {
+                openPopup('success');
+            }, 300);
+        }
+
+        function openAnimatedPopup() {
+            // Randomly select animation type
+            const animations = ['slide-up', 'zoom-in', 'rotate-in'];
+            const randomAnimation = animations[Math.floor(Math.random() * animations.length)];
+            
+            const popup = document.getElementById('basic-popup');
+            popup.className = 'popup-overlay ' + randomAnimation;
+            popup.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+        }
+
+        function openPopup(type) {
+  // close all others first
+  document.querySelectorAll('.side-popup.active').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  // open selected popup
+  const popup = document.getElementById(type + '-popup');
+  if (popup) {
+    popup.classList.add('active');
+    document.body.classList.add('popup-open'); // lock sidebar hover
+  }
+}
+
+function closePopup(type) {
+  const popup = document.getElementById(type + '-popup');
+  if (popup) {
+    popup.classList.remove('active');
+  }
+
+  // If no popups left open → re-enable sidebar
+  if (!document.querySelector('.side-popup.active')) {
+    document.body.classList.remove('popup-open');
+  }
+}
+
+
+
+
+
+</script>
+
+<script>
+// Barangay to District mapping
+const barangayToDistrict = {
+  // FID 0 = Langkaan
+  "Langkaan I": { fid: 0, district: "Langkaan" },
+  "Langkaan II": { fid: 0, district: "Langkaan" },
+  
+  // FID 1 = Sampaloc
+  "Sampaloc I": { fid: 1, district: "Sampaloc" },
+  "Sampaloc II": { fid: 1, district: "Sampaloc" },
+  "Sampaloc III": { fid: 1, district: "Sampaloc" },
+  "Sampaloc IV": { fid: 1, district: "Sampaloc" },
+  "Sampaloc V": { fid: 1, district: "Sampaloc" },
+  
+  // FID 2 = San Agustin
+  "San Agustin I": { fid: 2, district: "San Agustin" },
+  "San Agustin II": { fid: 2, district: "San Agustin" },
+  "San Agustin III": { fid: 2, district: "San Agustin" },
+  
+  // FID 3 = Poblacion
+  "Zone I": { fid: 3, district: "Poblacion" },
+  "Zone I-B": { fid: 3, district: "Poblacion" },
+  "Zone II": { fid: 3, district: "Poblacion" },
+  "Zone III": { fid: 3, district: "Poblacion" },
+  "Zone IV": { fid: 3, district: "Poblacion" },
+  
+  // FID 4 = Salitran
+  "Salitran I": { fid: 4, district: "Salitran" },
+  "Salitran II": { fid: 4, district: "Salitran" },
+  "Salitran III": { fid: 4, district: "Salitran" },
+  "Salitran IV": { fid: 4, district: "Salitran" },
+  
+  // FID 6 = Sabang
+  "Sabang": { fid: 6, district: "Sabang" },
+  
+  // FID 7 = Salawag
+  "Salawag": { fid: 7, district: "Salawag" },
+  
+  // FID 8 = San Jose
+  "San Jose": { fid: 8, district: "San Jose" },
+  
+  // FID 9 = Paliparan
+  "Paliparan I": { fid: 9, district: "Paliparan" },
+  "Paliparan II": { fid: 9, district: "Paliparan" },
+  "Paliparan III": { fid: 9, district: "Paliparan" },
+  
+  // FID 5 = Resettlement Area (remaining barangays)
+  "Burol": { fid: 5, district: "Resettlement Area" },
+  "Burol I": { fid: 5, district: "Resettlement Area" },
+  "Burol II": { fid: 5, district: "Resettlement Area" },
+  "Burol III": { fid: 5, district: "Resettlement Area" },
+  "Datu Esmael": { fid: 5, district: "Resettlement Area" },
+  "Emmanuel Bergado I": { fid: 5, district: "Resettlement Area" },
+  "Emmanuel Bergado II": { fid: 5, district: "Resettlement Area" },
+  "Fatima I": { fid: 5, district: "Resettlement Area" },
+  "Fatima II": { fid: 5, district: "Resettlement Area" },
+  "Fatima III": { fid: 5, district: "Resettlement Area" },
+  "H-2": { fid: 5, district: "Resettlement Area" },
+  "Luzviminda I": { fid: 5, district: "Resettlement Area" },
+  "Luzviminda II": { fid: 5, district: "Resettlement Area" },
+  "Saint Peter I": { fid: 5, district: "Resettlement Area" },
+  "Saint Peter II": { fid: 5, district: "Resettlement Area" },
+  "San Andres I": { fid: 5, district: "Resettlement Area" },
+  "San Andres II": { fid: 5, district: "Resettlement Area" },
+  "San Antonio De Padua I": { fid: 5, district: "Resettlement Area" },
+  "San Antonio De Padua II": { fid: 5, district: "Resettlement Area" },
+  "San Dionisio": { fid: 5, district: "Resettlement Area" },
+  "San Esteban": { fid: 5, district: "Resettlement Area" },
+  "San Francisco I": { fid: 5, district: "Resettlement Area" },
+  "San Francisco II": { fid: 5, district: "Resettlement Area" },
+  "San Isidro Labrador I": { fid: 5, district: "Resettlement Area" },
+  "San Isidro Labrador II": { fid: 5, district: "Resettlement Area" },
+  "San Juan": { fid: 5, district: "Resettlement Area" },
+  "San Lorenzo Ruiz I": { fid: 5, district: "Resettlement Area" },
+  "San Lorenzo Ruiz II": { fid: 5, district: "Resettlement Area" },
+  "San Luis I": { fid: 5, district: "Resettlement Area" },
+  "San Luis II": { fid: 5, district: "Resettlement Area" },
+  "San Manuel I": { fid: 5, district: "Resettlement Area" },
+  "San Manuel II": { fid: 5, district: "Resettlement Area" },
+  "San Mateo": { fid: 5, district: "Resettlement Area" },
+  "San Miguel": { fid: 5, district: "Resettlement Area" },
+  "San Miguel II": { fid: 5, district: "Resettlement Area" },
+  "San Nicolas I": { fid: 5, district: "Resettlement Area" },
+  "San Nicolas II": { fid: 5, district: "Resettlement Area" },
+  "San Roque": { fid: 5, district: "Resettlement Area" },
+  "San Simon": { fid: 5, district: "Resettlement Area" },
+  "Santa Cristina I": { fid: 5, district: "Resettlement Area" },
+  "Santa Cristina II": { fid: 5, district: "Resettlement Area" },
+  "Santa Cruz I": { fid: 5, district: "Resettlement Area" },
+  "Santa Cruz II": { fid: 5, district: "Resettlement Area" },
+  "Santa Fe": { fid: 5, district: "Resettlement Area" },
+  "Santa Lucia": { fid: 5, district: "Resettlement Area" },
+  "Santa Maria": { fid: 5, district: "Resettlement Area" },
+  "Santo Cristo": { fid: 5, district: "Resettlement Area" },
+  "Santo Niño I": { fid: 5, district: "Resettlement Area" },
+  "Santo Niño II": { fid: 5, district: "Resettlement Area" },
+  "Victoria Reyes": { fid: 5, district: "Resettlement Area" }
+};
+
+const allBarangays = Object.keys(barangayToDistrict).sort();
+let currentHighlight = -1;
+let currentDistrictLayer = null;
+let filteredResults = [];
+
+const searchInput = document.getElementById('brgy');
+const searchDropdown = document.getElementById('searchDropdown');
+
+function searchBarangays(query) {
+  const queryLower = query.toLowerCase().trim();
+  return allBarangays.filter(barangay => 
+    barangay.toLowerCase().includes(queryLower)
+  ).slice(0, 8);
+}
+
+function displayResults(results) {
+  if (results.length === 0) {
+    searchDropdown.innerHTML = '<div class="no-results">No barangays found</div>';
+    searchDropdown.style.display = 'block';
+    return;
+  }
+
+  const query = searchInput.value.toLowerCase();
+  const html = results.map(barangay => {
+    const data = barangayToDistrict[barangay];
+    
+    // Highlight matching text
+    const regex = new RegExp(`(${query})`, 'gi');
+    const highlightedName = barangay.replace(regex, '<span class="highlight">$1</span>');
+    
+    return `
+      <div class="dropdown-item" onclick="selectBarangay('${barangay}')">
+        <span class="barangay-name">${highlightedName}</span>
+        <span class="district-info">${data.district}</span>
+      </div>
+    `;
+  }).join('');
+
+  searchDropdown.innerHTML = html;
+  searchDropdown.style.display = 'block';
+  currentHighlight = -1;
+}
+
+function selectBarangay(barangay) {
+  const data = barangayToDistrict[barangay];
+  searchInput.value = barangay;
+  searchDropdown.style.display = 'none';
+  
+  highlightDistrict(data.fid);
+  console.log(`Selected: ${barangay} → ${data.district} District (FID: ${data.fid})`);
+}
+
+function highlightDistrict(fid) {
+  // Remove previous highlight
+  if (currentDistrictLayer) {
+    currentDistrictLayer.setStyle({
+      color: '#FFBF00',
+      weight: 1.5,
+      fillOpacity: 0
+    });
+  }
+  
+  // Highlight new district
+  if (window.dasmaLayer) {
+    window.dasmaLayer.eachLayer((layer) => {
+      if (layer.feature && layer.feature.properties.FID === fid) {
+        layer.setStyle({
+          color: '#23ae46',
+          weight: 3,
+          fillOpacity: 0.3,
+          fillColor: '#23ae46'
+        });
+        
+        map.fitBounds(layer.getBounds(), { padding: [20, 20] });
+        currentDistrictLayer = layer;
+        
+        const districts = {0: "Langkaan", 1: "Sampaloc", 2: "San Agustin", 3: "Poblacion", 4: "Salitran", 5: "Resettlement Area", 6: "Sabang", 7: "Salawag", 8: "San Jose", 9: "Paliparan"};
+        
+        layer.bindPopup(`<div style="text-align: center;"><strong style="color: #23ae46;">${districts[fid]}</strong><br></div>`).openPopup();
+      }
+    });
+  }
+}
+
+// Wait for DOM and map to be ready
+document.addEventListener('DOMContentLoaded', function() {
+  // Ensure elements exist before adding listeners
+  setTimeout(() => {
+    if (searchInput && searchDropdown) {
+      // Event listeners
+      searchInput.addEventListener('input', function() {
+        const query = this.value.trim();
+        if (query.length === 0) {
+          searchDropdown.style.display = 'none';
+          return;
+        }
+        filteredResults = searchBarangays(query);
+        displayResults(filteredResults);
+      });
+
+      searchInput.addEventListener('keydown', function(e) {
+        const items = searchDropdown.querySelectorAll('.dropdown-item');
+        
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          currentHighlight = (currentHighlight + 1) % items.length;
+          updateHighlight(items);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          currentHighlight = currentHighlight <= 0 ? items.length - 1 : currentHighlight - 1;
+          updateHighlight(items);
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          if (currentHighlight >= 0 && items[currentHighlight]) {
+            const barangayName = items[currentHighlight].querySelector('.barangay-name').textContent;
+            selectBarangay(barangayName);
+          }
+        } else if (e.key === 'Escape') {
+          searchDropdown.style.display = 'none';
+        }
+      });
+
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.search-container')) {
+          searchDropdown.style.display = 'none';
+        }
+      });
+    }
+  }, 1000);
+});
+
+function updateHighlight(items) {
+  items.forEach((item, index) => {
+    item.classList.toggle('highlighted', index === currentHighlight);
+  });
+}
+
+// Make highlightDistrict globally available
+window.highlightDistrict = highlightDistrict;
+</script>
+</html>
